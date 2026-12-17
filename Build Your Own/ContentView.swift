@@ -5,17 +5,46 @@
 //  Created by Matthew Patrick Stasiowski on 11/30/26.
 //
 
-import SwiftUI
+import SwiftUI // Imports SwiftUI
 
-struct ContentView: View {
+struct ContentView: View { // Main view
+    
+    @State private var inputWord = "" // stores word entered by the user
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack(spacing: 20) { // vertical stack with 20 point spacing
+                
+                Text("Word Anagram Maker")  // app title
+                    .font(.largeTitle)
+                    .bold()
+                
+                TextField("Enter a word...", text: $inputWord) // field linked to inputWord variable
+                    .textFieldStyle(.roundedBorder) // rounded border for field
+                    .textInputAutocapitalization(.never) // disable automatic capitalization
+                    .padding(.horizontal) // horizontal padding around the field
+                    .font(.title)
+                
+                Text("Your Input Word:")
+                    .font(.title2)
+                Text(inputWord) // displays word inputed by user
+                    .bold()
+                    
+                
+                NavigationLink(destination: AnagramView(inputWord: inputWord)) {
+                    Text("Generate Anagrams")  // button to anagram output view
+                }
+                .buttonStyle(.borderedProminent) // full button style
+                .disabled(inputWord.isEmpty) // disable button if input empty
+                
+                Button("Clear Word") {  // button to clear input
+                    inputWord = ""
+                }
+                
+                Spacer()
+            }
+            .padding()
         }
-        .padding()
     }
 }
 
