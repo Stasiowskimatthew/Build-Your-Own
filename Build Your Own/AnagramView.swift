@@ -17,38 +17,42 @@ struct AnagramView: View { // main view
     var body: some View { // body
         NavigationStack // navigation stack
         {
-            VStack(spacing: 20) { // vertical stack with spacing of 20 points
-                Text("Resulting Anagrams") // output view title
-                    .font(.largeTitle)
-                    .bold()
-                
-                Text("Input Word:")
-                    .font(.title2)
-                Text(inputWord) // display word entered by user
-                    .font(.title)
-                    .bold()
-                
-                if anagrams.isEmpty { // checks if any anagram is found
-                    Text("No anagrams found.")
-                        .foregroundStyle(.red)
-                        .font(.title3)
-                } else {
-                    Text("Found anagrams:")
-                        .foregroundStyle(.green)
-                        .font(.title3)
+            ZStack {
+                LinearGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    .brightness(0.4)
+                    .ignoresSafeArea()
+                VStack(spacing: 20) { // vertical stack with spacing of 20 points
+                    Text("Word Anagram Maker")  // app title
+                        .font(.system(size: 36, weight: .light, design: .serif))
+                    
+                    Text(inputWord) // display word entered by user
+                        .font(.title)
+                        .bold()
+                    
+                    if anagrams.isEmpty { // checks if any anagram is found
+                        Text("No anagrams found.")
+                            .foregroundStyle(.red)
+                            .font(.title3)
+                    } else {
+                        Text("Found anagrams:")
+                            .foregroundStyle(.green)
+                            .font(.title3)
+                            .bold()
+                    }
+                    
+                    List(anagrams, id: \.self) { // displays a list of anagrams
+                        anagram in Text(anagram)
+                    }
+                    .scrollContentBackground(.hidden)
+                    
+                    NavigationLink(destination: ContentView()) { // navigation link going back to input view
+                        Text("Input New Word")
+                    }
                 }
-                
-                List(anagrams, id: \.self) { // displays a list of anagrams
-                    anagram in Text(anagram)
+                .padding()
+                .onAppear {
+                    generateAnagrams() // calls method to generate anagrams
                 }
-                
-                NavigationLink(destination: ContentView()) { // navigation link going back to input view
-                    Text("Input New Word")
-                }
-            }
-            .padding()
-            .onAppear {
-                generateAnagrams() // calls method to generate anagrams
             }
             
         }

@@ -14,43 +14,44 @@ struct ContentView: View { // Main view
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) { // vertical stack with 20 point spacing
+            ZStack {
+                LinearGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    .brightness(0.4)
+                    .ignoresSafeArea()
                 
-                Text("Word Anagram Maker")  // app title
-                    .font(.largeTitle)
-                    .bold()
-                
-                TextField("Enter a word...", text: $inputWord) // field linked to inputWord variable
-                    .textFieldStyle(.roundedBorder) // rounded border for field
-                    .textInputAutocapitalization(.never) // disable automatic capitalization
-                    .padding(.horizontal) // horizontal padding around the field
-                    .font(.title)
-                
-                Button("Clear Word") {  // button to clear input
-                    inputWord = ""
-                }
-                
-                Text("Your Input Word:")
-                    .font(.title2)
-                Text(inputWord) // displays word inputed by user
-                    .bold()
+                VStack(spacing: 20) { // vertical stack with 20 point spacing
                     
-                Picker("Anagram Type", selection: $realWordsOnly) {
-                    Text("All Anagrams").tag(false)
-                    Text("Real Words Only").tag(true)
+                    Text("Word Anagram Maker")  // app title
+                        .font(.system(size: 36, weight: .light, design: .serif))
+                    
+                    TextField("Enter a word...", text: $inputWord) // field linked to inputWord variable
+                        .textFieldStyle(.roundedBorder) // rounded border for field
+                        .textInputAutocapitalization(.never) // disable automatic capitalization
+                        .padding(.horizontal) // horizontal padding around the field
+                        .font(.title)
+                    
+                    Button("Clear Word") {  // button to clear input
+                        inputWord = ""
+                    }
+            
+                        
+                    Picker("Anagram Type", selection: $realWordsOnly) {
+                        Text("Real Words Only").tag(true)
+                        Text("All Anagrams").tag(false)
+                    }
+                    .pickerStyle(.tabs)
+                    .font(.title2)
+                    
+                    NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly)) {
+                        Text("Generate Anagrams")  // button to anagram output view
+                    }
+                    .buttonStyle(.borderedProminent) // full button style
+                    .disabled(inputWord.isEmpty) // disable button if input empty
+                    
+                    Spacer()
                 }
-                .pickerStyle(.tabs)
-                .font(.title2)
-                
-                NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly)) {
-                    Text("Generate Anagrams")  // button to anagram output view
-                }
-                .buttonStyle(.borderedProminent) // full button style
-                .disabled(inputWord.isEmpty) // disable button if input empty
-                
-                Spacer()
+                .padding()
             }
-            .padding()
         }
     }
 }
