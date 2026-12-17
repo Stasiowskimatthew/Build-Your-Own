@@ -11,6 +11,9 @@ struct AnagramView: View { // main view
     
     let inputWord: String // stores a word inputed by the user
     let realWordsOnly: Bool // stores if only real word anagrams are displayed
+    let capitalLetters: Bool // stores if anagrams displayed are capitalized
+    
+    @State private var casedInputWord = "" // stores cased version of input word
     
     @State private var anagrams: [String] = [] // array of generated anagrams
     
@@ -25,7 +28,7 @@ struct AnagramView: View { // main view
                     Text("Word Anagram Maker")  // app title
                         .font(.system(size: 36, weight: .light, design: .serif))
                     
-                    Text(inputWord) // display word entered by user
+                    Text(casedInputWord) // display word entered by user
                         .font(.title)
                         .bold()
                     
@@ -51,6 +54,7 @@ struct AnagramView: View { // main view
                 }
                 .padding()
                 .onAppear {
+                    changeInputWordCase()
                     generateAnagrams() // calls method to generate anagrams
                 }
             }
@@ -62,9 +66,9 @@ struct AnagramView: View { // main view
         anagrams = [] // reset anagrams to empty
         
         for _ in 0..<10000 { // iterates from 0 to 10000, exclusively
-            let anagram = String(inputWord.lowercased().shuffled()) // randomly shuffle the word inputed by user
+            var anagram = String(casedInputWord.shuffled()) // randomly shuffle the word inputed by user
             
-            if (anagram != inputWord.lowercased() && !anagrams.contains(anagram) &&
+            if (anagram != inputWord && !anagrams.contains(anagram) &&
                 (realWordsOnly == false || isRealWord(word: anagram)))
             {
                 anagrams.append(anagram) // append the anagram to the array
@@ -83,8 +87,17 @@ struct AnagramView: View { // main view
             language: "en_US"
         ).location == NSNotFound
     }
+    
+    func changeInputWordCase() {
+        if (capitalLetters == true) {
+            casedInputWord = inputWord.uppercased()
+        }
+        else {
+            casedInputWord = inputWord.lowercased()
+        }
+    }
 }
 
 #Preview {
-    AnagramView(inputWord: "", realWordsOnly: true)
+    AnagramView(inputWord: "", realWordsOnly: true, capitalLetters: true)
 }

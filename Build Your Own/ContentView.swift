@@ -11,6 +11,7 @@ struct ContentView: View { // Main view
     
     @State private var inputWord = "" // stores word entered by the user
     @State private var realWordsOnly = true // stores if only real word anagrams are displayed
+    @State private var capitalLetters = true // stores if anagrams displayed are capitalized
     
     var body: some View {
         NavigationStack {
@@ -42,7 +43,14 @@ struct ContentView: View { // Main view
                     .pickerStyle(.tabs)
                     .font(.title2)
                     
-                    NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly)) {
+                    Picker("Anagram Case", selection: $capitalLetters) {
+                        Text("Capital Letters").tag(true)
+                        Text("Lowercase Letters").tag(false)
+                    }
+                    .pickerStyle(.tabs)
+                    .font(.title2)
+                    
+                    NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly, capitalLetters: capitalLetters)) {
                         Text("Generate Anagrams")  // button to anagram output view
                     }
                     .buttonStyle(.borderedProminent) // full button style
