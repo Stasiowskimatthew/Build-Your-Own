@@ -10,6 +10,7 @@ import SwiftUI // imports SwiftUI
 struct AnagramView: View { // main view
     
     let inputWord: String // stores a word inputed by the user
+    let realWordsOnly: Bool // stores if only real word anagrams are displayed
     
     @State private var anagrams: [String] = [] // array of generated anagrams
     
@@ -56,12 +57,11 @@ struct AnagramView: View { // main view
     func generateAnagrams() { // function to generate anagrams
         anagrams = [] // reset anagrams to empty
         
-        for _ in 0..<1000 { // iterates from 0 to 1000, exclusively
+        for _ in 0..<10000 { // iterates from 0 to 10000, exclusively
             let anagram = String(inputWord.lowercased().shuffled()) // randomly shuffle the word inputed by user
             
-            if anagram != inputWord.lowercased() && // checks if anagram is not original word
-                !anagrams.contains(anagram) && // checks that the array doesn't already contain the anagram
-                isRealWord(word: anagram) // check if anagram is a real word
+            if (anagram != inputWord.lowercased() && !anagrams.contains(anagram) &&
+                (realWordsOnly == false || isRealWord(word: anagram)))
             {
                 anagrams.append(anagram) // append the anagram to the array
             }
@@ -82,5 +82,5 @@ struct AnagramView: View { // main view
 }
 
 #Preview {
-    AnagramView(inputWord: "")
+    AnagramView(inputWord: "", realWordsOnly: true)
 }

@@ -10,6 +10,7 @@ import SwiftUI // Imports SwiftUI
 struct ContentView: View { // Main view
     
     @State private var inputWord = "" // stores word entered by the user
+    @State private var realWordsOnly = true // stores if only real word anagrams are displayed
     
     var body: some View {
         NavigationStack {
@@ -25,21 +26,27 @@ struct ContentView: View { // Main view
                     .padding(.horizontal) // horizontal padding around the field
                     .font(.title)
                 
+                Button("Clear Word") {  // button to clear input
+                    inputWord = ""
+                }
+                
                 Text("Your Input Word:")
                     .font(.title2)
                 Text(inputWord) // displays word inputed by user
                     .bold()
                     
+                Picker("Anagram Type", selection: $realWordsOnly) {
+                    Text("All Anagrams").tag(false)
+                    Text("Real Words Only").tag(true)
+                }
+                .pickerStyle(.tabs)
+                .font(.title2)
                 
-                NavigationLink(destination: AnagramView(inputWord: inputWord)) {
+                NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly)) {
                     Text("Generate Anagrams")  // button to anagram output view
                 }
                 .buttonStyle(.borderedProminent) // full button style
                 .disabled(inputWord.isEmpty) // disable button if input empty
-                
-                Button("Clear Word") {  // button to clear input
-                    inputWord = ""
-                }
                 
                 Spacer()
             }
