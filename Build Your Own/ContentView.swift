@@ -16,7 +16,10 @@ struct ContentView: View {
     @State private var realWordsOnly = true
     
     // switch capitalized anagrams vs lowercased anagrams
-    @State private var capitalLetters = true 
+    @State private var capitalLetters = true
+    
+    // switch alphabetical order vs reverse alphabetical sort order
+    @State private var sortAZ = true
     
     var body: some View {
         NavigationStack {
@@ -59,8 +62,16 @@ struct ContentView: View {
                     .pickerStyle(.tabs)
                     .font(.title2)
                     
+                    // Sort A-Z or Z-A picker
+                    Picker("Anagram Sort", selection: $sortAZ) {
+                        Text("Sort A-Z").tag(true)
+                        Text("Sort Z-A").tag(false)
+                    }
+                    .pickerStyle(.tabs)
+                    .font(.title2)
+                    
                     // link to anagram view output
-                    NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly, capitalLetters: capitalLetters)) {
+                    NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly, capitalLetters: capitalLetters, sortAZ: sortAZ)) {
                         Text("Generate Anagrams")
                     }
                     .buttonStyle(.borderedProminent)

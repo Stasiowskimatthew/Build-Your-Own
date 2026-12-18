@@ -18,6 +18,9 @@ struct AnagramView: View {
     // switch capitalized anagrams vs lowercased anagrams
     let capitalLetters: Bool
     
+    // switch alphabetical order vs reverse alphabetical sort order
+    let sortAZ: Bool
+    
     // stores cased version of input word
     @State private var casedInputWord = ""
     
@@ -114,8 +117,12 @@ struct AnagramView: View {
             }
         }
         
-        // sort the anagrams array A-Z
-        anagrams.sort()
+        // sort the anagrams array A-Z or Z-A
+        if (sortAZ == true) {
+            anagrams.sort()
+        } else {
+            anagrams.sort(by: >)
+        }
     }
     
     // check if word is a real word by using spell checker
@@ -141,5 +148,5 @@ struct AnagramView: View {
 }
 
 #Preview {
-    AnagramView(inputWord: "", realWordsOnly: true, capitalLetters: true)
+    AnagramView(inputWord: "", realWordsOnly: true, capitalLetters: true, sortAZ: true)
 }
