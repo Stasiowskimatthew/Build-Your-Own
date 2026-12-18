@@ -49,7 +49,7 @@ struct AnagramView: View {
                             .foregroundStyle(.red)
                             .font(.title3)
                     } else {
-                        Text("Found anagrams:")
+                        Text("Found \(anagrams.count) anagram(s):")
                             .foregroundStyle(.green)
                             .font(.title3)
                             .bold()
