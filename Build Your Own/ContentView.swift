@@ -1,41 +1,49 @@
 //
 //  ContentView.swift
-//  Build Your Own
+//  Word Anagram Maker
 //
 //  Created by Matthew Patrick Stasiowski on 11/30/26.
 //
 
-import SwiftUI // Imports SwiftUI
+import SwiftUI
 
-struct ContentView: View { // Main view
+struct ContentView: View {
     
-    @State private var inputWord = "" // stores word entered by the user
-    @State private var realWordsOnly = true // stores if only real word anagrams are displayed
-    @State private var capitalLetters = true // stores if anagrams displayed are capitalized
+    // word from user input
+    @State private var inputWord = ""
+    
+    // switch real word anagrams vs all anagrams
+    @State private var realWordsOnly = true
+    
+    // switch capitalized anagrams vs lowercased anagrams
+    @State private var capitalLetters = true 
     
     var body: some View {
         NavigationStack {
             ZStack {
+                // background gradient
                 LinearGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing)
                     .brightness(0.4)
                     .ignoresSafeArea()
                 
-                VStack(spacing: 20) { // vertical stack with 20 point spacing
-                    
-                    Text("Word Anagram Maker")  // app title
+                VStack(spacing: 20) {
+                    // app title
+                    Text("Word Anagram Maker")
                         .font(.system(size: 36, weight: .light, design: .serif))
                     
-                    TextField("Enter a word...", text: $inputWord) // field linked to inputWord variable
-                        .textFieldStyle(.roundedBorder) // rounded border for field
-                        .textInputAutocapitalization(.never) // disable automatic capitalization
-                        .padding(.horizontal) // horizontal padding around the field
+                    // input field linked to inputWord var
+                    TextField("Enter a word...", text: $inputWord)
+                        .textFieldStyle(.roundedBorder)
+                        .textInputAutocapitalization(.never)
+                        .padding(.horizontal)
                         .font(.title)
                     
-                    Button("Clear Word") {  // button to clear input
+                    // clear input button
+                    Button("Clear Word") {
                         inputWord = ""
                     }
-            
-                        
+                    
+                    // real words or all anagrams picker
                     Picker("Anagram Type", selection: $realWordsOnly) {
                         Text("Real Words Only").tag(true)
                         Text("All Anagrams").tag(false)
@@ -43,6 +51,7 @@ struct ContentView: View { // Main view
                     .pickerStyle(.tabs)
                     .font(.title2)
                     
+                    // capital or lowercase letters picker
                     Picker("Anagram Case", selection: $capitalLetters) {
                         Text("Capital Letters").tag(true)
                         Text("Lowercase Letters").tag(false)
@@ -50,11 +59,12 @@ struct ContentView: View { // Main view
                     .pickerStyle(.tabs)
                     .font(.title2)
                     
+                    // link to anagram view output
                     NavigationLink(destination: AnagramView(inputWord: inputWord, realWordsOnly: realWordsOnly, capitalLetters: capitalLetters)) {
-                        Text("Generate Anagrams")  // button to anagram output view
+                        Text("Generate Anagrams")
                     }
-                    .buttonStyle(.borderedProminent) // full button style
-                    .disabled(inputWord.isEmpty) // disable button if input empty
+                    .buttonStyle(.borderedProminent)
+                    .disabled(inputWord.isEmpty)
                     
                     Spacer()
                 }

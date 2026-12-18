@@ -1,38 +1,50 @@
 //
 //  AnagramView.swift
-//  Build Your Own
+//  Word Anagram Maker
 //
 //  Created by Matthew Patrick Stasiowski on 12/16/26.
 //
 
-import SwiftUI // imports SwiftUI
+import SwiftUI
 
-struct AnagramView: View { // main view
+struct AnagramView: View {
     
-    let inputWord: String // stores a word inputed by the user
-    let realWordsOnly: Bool // stores if only real word anagrams are displayed
-    let capitalLetters: Bool // stores if anagrams displayed are capitalized
+    // word from user input
+    let inputWord: String
     
-    @State private var casedInputWord = "" // stores cased version of input word
+    // switch real word anagrams vs all anagrams
+    let realWordsOnly: Bool
     
-    @State private var anagrams: [String] = [] // array of generated anagrams
+    // switch capitalized anagrams vs lowercased anagrams
+    let capitalLetters: Bool
     
-    var body: some View { // body
-        NavigationStack // navigation stack
+    // stores cased version of input word
+    @State private var casedInputWord = ""
+    
+    // array of generated anagrams
+    @State private var anagrams: [String] = []
+    
+    var body: some View {
+        NavigationStack
         {
             ZStack {
+                // background gradient
                 LinearGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing)
                     .brightness(0.4)
                     .ignoresSafeArea()
-                VStack(spacing: 20) { // vertical stack with spacing of 20 points
-                    Text("Word Anagram Maker")  // app title
+                
+                VStack(spacing: 20) {
+                    // app title
+                    Text("Word Anagram Maker")
                         .font(.system(size: 36, weight: .light, design: .serif))
                     
-                    Text(casedInputWord) // display word entered by user
+                    // display cased word entered by user
+                    Text(casedInputWord)
                         .font(.title)
                         .bold()
                     
-                    if anagrams.isEmpty { // checks if any anagram is found
+                    // check if any anagram found
+                    if anagrams.isEmpty {
                         Text("No anagrams found.")
                             .foregroundStyle(.red)
                             .font(.title3)
@@ -43,41 +55,53 @@ struct AnagramView: View { // main view
                             .bold()
                     }
                     
-                    List(anagrams, id: \.self) { // displays a list of anagrams
+                    // display list of anagrams
+                    List(anagrams, id: \.self) {
                         anagram in Text(anagram)
                     }
                     .scrollContentBackground(.hidden)
                     
-                    NavigationLink(destination: ContentView()) { // navigation link going back to input view
+                    // navigation link going back to input view
+                    NavigationLink(destination: ContentView()) {
                         Text("Input New Word")
                     }
                 }
                 .padding()
                 .onAppear {
+                    // change case of input word based on user selection
                     changeInputWordCase()
-                    generateAnagrams() // calls method to generate anagrams
+                    // generate array of anagrams
+                    generateAnagrams()
                 }
             }
-            
         }
     }
     
-    func generateAnagrams() { // function to generate anagrams
-        anagrams = [] // reset anagrams to empty
+    // generate anagrams by randomly shuffling user input 10000 times
+    func generateAnagrams() {
+        // reset anagrams to empty
+        anagrams = []
         
-        for _ in 0..<10000 { // iterates from 0 to 10000, exclusively
-            var anagram = String(casedInputWord.shuffled()) // randomly shuffle the word inputed by user
+        // iterate from 0 to 10000
+        for _ in 0..<10000 {
+            // randomly shuffle the cased word inputed by user
+            var anagram = String(casedInputWord.shuffled())
             
+            // if anagram is not the input word AND anagram not already in anagrams array
+            // AND (anagram is a real word OR display all anagrams)
             if (anagram != inputWord && !anagrams.contains(anagram) &&
                 (realWordsOnly == false || isRealWord(word: anagram)))
             {
-                anagrams.append(anagram) // append the anagram to the array
+                // append the anagram to the anagrams array
+                anagrams.append(anagram)
             }
         }
         
-        anagrams.sort() // sort the anagrams array
+        // sort the anagrams array A-Z
+        anagrams.sort()
     }
     
+    // check if word is a real word by using spell checker
     func isRealWord(word: String) -> Bool {
         return UITextChecker().rangeOfMisspelledWord(
             in: word,
@@ -88,6 +112,7 @@ struct AnagramView: View { // main view
         ).location == NSNotFound
     }
     
+    // convert user word to capital or lowercase depend on user selection
     func changeInputWordCase() {
         if (capitalLetters == true) {
             casedInputWord = inputWord.uppercased()
