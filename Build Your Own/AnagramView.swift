@@ -77,15 +77,32 @@ struct AnagramView: View {
         }
     }
     
+    // convert user word to capital or lowercase depend on user selection
+    func changeInputWordCase() {
+        if (capitalLetters == true) {
+            casedInputWord = inputWord.uppercased()
+        }
+        else {
+            casedInputWord = inputWord.lowercased()
+        }
+    }
+    
     // generate anagrams by randomly shuffling user input 10000 times
     func generateAnagrams() {
         // reset anagrams to empty
         anagrams = []
-        
-        // iterate from 0 to 10000
-        for _ in 0..<10000 {
+        var anagram = ""
+        var numShuffles = 0
+        if (casedInputWord.count > 0) {
+            numShuffles = factorial(casedInputWord.count) * 10
+            if (numShuffles > 20000) {
+                numShuffles = 20000
+            }
+        }
+        // iterate from 0 to numPermutations
+        for _ in 0..<numShuffles {
             // randomly shuffle the cased word inputed by user
-            var anagram = String(casedInputWord.shuffled())
+            anagram = String(casedInputWord.shuffled())
             
             // if anagram is not the input word AND anagram not already in anagrams array
             // AND (anagram is a real word OR display all anagrams)
@@ -114,14 +131,12 @@ struct AnagramView: View {
         ).location == NSNotFound
     }
     
-    // convert user word to capital or lowercase depend on user selection
-    func changeInputWordCase() {
-        if (capitalLetters == true) {
-            casedInputWord = inputWord.uppercased()
+    func factorial(_ n: Int) -> Int {
+        var result = 1
+        for i in 2...n {
+            result *= i
         }
-        else {
-            casedInputWord = inputWord.lowercased()
-        }
+        return result
     }
 }
 
