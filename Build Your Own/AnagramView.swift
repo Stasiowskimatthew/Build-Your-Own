@@ -89,7 +89,7 @@ struct AnagramView: View {
             
             // if anagram is not the input word AND anagram not already in anagrams array
             // AND (anagram is a real word OR display all anagrams)
-            if (anagram != inputWord && !anagrams.contains(anagram) &&
+            if (anagram != casedInputWord && !anagrams.contains(anagram) &&
                 (realWordsOnly == false || isRealWord(word: anagram)))
             {
                 // append the anagram to the anagrams array
@@ -103,9 +103,11 @@ struct AnagramView: View {
     
     // check if word is a real word by using spell checker
     func isRealWord(word: String) -> Bool {
+        // real word check requires a lowercased word because uppercased words generate false positive results
+        let lowercaseWord = word.lowercased()
         return UITextChecker().rangeOfMisspelledWord(
-            in: word,
-            range: NSRange(location: 0, length: word.utf16.count),
+            in: lowercaseWord,
+            range: NSRange(location: 0, length: lowercaseWord.utf16.count),
             startingAt: 0,
             wrap: false,
             language: "en_US"
