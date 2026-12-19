@@ -98,8 +98,8 @@ struct AnagramView: View {
         var numShuffles = 0
         if (casedInputWord.count > 0) {
             numShuffles = factorial(casedInputWord.count) * 10
-            if (numShuffles > 20000) {
-                numShuffles = 20000
+            if (numShuffles > 50000) {
+                numShuffles = 50000
             }
         }
         // iterate from 0 to numPermutations
